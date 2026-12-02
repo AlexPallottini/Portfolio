@@ -1,0 +1,8 @@
+---
+import Base from '../layouts/Base.astro';
+import { pathFor, site } from '../lib/site';
+import { projectsFor } from '../lib/projects';
+---
+<Base language="en" title={`Page not found — ${site.name}`} description="Page not found" alternate={pathFor('es')} translated={false} hasProjects={(await projectsFor('en')).length > 0} noindex={true}>
+  <section class="shell inner-page"><p class="eyebrow">404</p><h1>Page not found</h1><p class="section-description">The requested page could not be found.</p><a class="button primary" href={pathFor('en')}>Return home</a></section>
+</Base>

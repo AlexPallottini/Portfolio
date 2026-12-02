@@ -1,0 +1,47 @@
+---
+import '@fontsource-variable/inter';
+import '@fontsource-variable/jetbrains-mono';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Logo from '../components/Logo.astro';
+import { copy } from '../lib/copy';
+import { assetPath, pathFor, site, type Language } from '../lib/site';
+interface Props { language: Language; title: string; description: string; alternate: string; translated?: boolean; hasProjects: boolean; noindex?: boolean; image?: string; }
+const { language, title, description, alternate, translated = true, hasProjects, noindex = false, image } = Astro.props;
+const t = copy[language];
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+const socialImage = image && Astro.site ? new URL(assetPath(image), Astro.site).href : undefined;
+---
+<!doctype html>
+<html lang={language}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="color-scheme" content="light dark" />
+    <title>{title}</title>
+    <link rel="icon" type="image/svg+xml" href={assetPath('favicon.svg')} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    {Astro.site && translated && <link rel="alternate" hreflang={language === 'en' ? 'es' : 'en'} href={new URL(alternate, Astro.site).href} />}
+    {canonical && <link rel="alternate" hreflang={language} href={canonical} />}
+    {(noindex || import.meta.env.DEV) && <meta name="robots" content="noindex,nofollow" />}
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    {socialImage && <meta property="og:image" content={socialImage} />}
+    <script is:inline>
+      (() => {
+        let saved;
+        try { saved = localStorage.getItem('portfolio-theme'); } catch {}
+        document.documentElement.dataset.theme = saved === 'light' || saved === 'dark' ? saved : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      })();
+    </script>
+  </head>
+  <body>
+    <a href="#main" class="skip-link">{t.skip}</a>
+    <Header {language} {alternate} {hasProjects} />
+    <main id="main" tabindex="-1"><slot /></main>
+    <footer class="site-footer"><div class="shell footer-inner"><a class="brand" href={pathFor(language)} aria-label={site.name}><Logo /></a><span>{site.name} <span class="footer-divider">/</span> {t.role}</span><a class="footer-top" href="#main" aria-label={language === 'en' ? 'Back to top' : 'Volver arriba'}>↑</a></div></footer>
+  </body>
+</html>

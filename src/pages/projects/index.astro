@@ -1,0 +1,7 @@
+---
+import ProjectList from '../../components/ProjectList.astro';
+import { projectsFor } from '../../lib/projects';
+const hasProjects = (await projectsFor('en')).length > 0;
+if (!hasProjects) return Astro.redirect(import.meta.env.BASE_URL);
+---
+<ProjectList language="en" />

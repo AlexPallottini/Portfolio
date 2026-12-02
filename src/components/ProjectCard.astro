@@ -1,0 +1,23 @@
+---
+import type { Project } from '../lib/projects';
+import { assetPath, pathFor, type Language } from '../lib/site';
+import { copy } from '../lib/copy';
+interface Props { project: Project; language: Language; }
+const { project, language } = Astro.props;
+const t = copy[language];
+const data = project.data;
+const href = pathFor(language, `projects/${data.slug}`);
+---
+<article class="project-card">
+  <div class="project-cover" aria-hidden="true">
+    {data.cover ? <img src={assetPath(data.cover.src)} alt="" width="640" height="360" loading="lazy" /> : <div class="cover-fallback"><svg viewBox="0 0 240 100" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="1.5"><rect x="12" y="31" width="60" height="38" rx="5"/><rect x="90" y="31" width="60" height="38" rx="5"/><rect x="168" y="31" width="60" height="38" rx="5"/><path d="M72 50h18m60 0h18M26 44h32m-32 10h21m57-10h32m-32 10h21m57-10h32m-32 10h21"/></g></svg></div>}
+  </div>
+  <div class="project-body">
+    <div class="project-meta"><span>{data.category}</span><span>{t.status[data.status]}</span></div>
+    {data.example && <p class="draft-label">{t.draft}</p>}
+    <h3><a href={href}>{data.title}</a></h3>
+    <p>{data.summary}</p>
+    <ul class="tags" aria-label={language === 'en' ? 'Technologies' : 'Tecnologías'}>{data.technologies.map(tag => <li>{tag}</li>)}</ul>
+    <a class="text-link project-link" href={href}>{t.viewProject}<span aria-hidden="true">↗</span></a>
+  </div>
+</article>

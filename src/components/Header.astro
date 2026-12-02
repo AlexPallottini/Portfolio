@@ -1,0 +1,59 @@
+---
+import Logo from './Logo.astro';
+import { copy } from '../lib/copy';
+import { contactLinks, pathFor, site, type Language } from '../lib/site';
+interface Props { language: Language; alternate: string; hasProjects: boolean; }
+const { language, alternate, hasProjects } = Astro.props;
+const t = copy[language];
+const home = pathFor(language);
+const items = [{id:'about', label:t.about}, ...(hasProjects ? [{id:'projects',label:language === 'en' ? 'Projects' : 'Proyectos'}] : []), {id:'experience',label:t.experience}, {id:'skills',label:language === 'en' ? 'Skills' : 'Habilidades'}, ...(contactLinks(language).length ? [{id:'contact',label:t.contact}] : [])];
+const other = language === 'en' ? 'es' : 'en';
+---
+<header class="site-header">
+  <div class="shell header-inner">
+    <a class="brand" href={home} aria-label={site.name}><Logo /></a>
+    <nav class="desktop-nav" aria-label={t.menu}>
+      {items.map(item => <a href={`${home}#${item.id}`}>{item.label}</a>)}
+    </nav>
+    <div class="header-controls">
+      <a class="language-switch" href={alternate} hreflang={other} lang={other} aria-label={t.language}>{other.toUpperCase()}</a>
+      <button class="theme-toggle icon-button" type="button" aria-label={t.theme} aria-pressed="false" hidden>
+        <svg class="sun" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20.8 15.2A9 9 0 0 1 8.8 3.2 9 9 0 1 0 20.8 15.2Z"/></svg>
+      </button>
+      <details class="mobile-nav">
+        <summary class="icon-button" aria-label={t.menu}><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></summary>
+        <nav aria-label={t.menu}>{items.map(item => <a href={`${home}#${item.id}`}>{item.label}</a>)}</nav>
+      </details>
+    </div>
+  </div>
+</header>
+<script>
+  const button = document.querySelector<HTMLButtonElement>('.theme-toggle');
+  const media = window.matchMedia('(prefers-color-scheme: dark)');
+  const root = document.documentElement;
+  function updateTheme(theme: string) {
+    root.dataset.theme = theme;
+    button?.setAttribute('aria-pressed', String(theme === 'dark'));
+  }
+  function savedTheme() {
+    try { return localStorage.getItem('portfolio-theme'); } catch { return null; }
+  }
+  if (button) {
+    button.hidden = false;
+    updateTheme(root.dataset.theme || (media.matches ? 'dark' : 'light'));
+    button.addEventListener('click', () => {
+      const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      updateTheme(theme);
+      try { localStorage.setItem('portfolio-theme', theme); } catch {}
+    });
+    media.addEventListener('change', event => {
+      if (!['light', 'dark'].includes(savedTheme() || '')) updateTheme(event.matches ? 'dark' : 'light');
+    });
+  }
+  const menu = document.querySelector<HTMLDetailsElement>('.mobile-nav');
+  menu?.querySelectorAll('a').forEach(link => link.addEventListener('click', () => { menu.open = false; }));
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menu?.open) { menu.open = false; menu.querySelector('summary')?.focus(); }
+  });
+</script>

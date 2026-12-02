@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectCard from './ProjectCard.astro';
+import { copy } from '../lib/copy';
+import { pathFor, site, type Language } from '../lib/site';
+import { projectsFor } from '../lib/projects';
+interface Props { language: Language; }
+const { language } = Astro.props;
+const t = copy[language];
+const projects = await projectsFor(language);
+const other = language === 'en' ? 'es' : 'en';
+const translated = (await projectsFor(other)).length > 0;
+---
+<Base {language} title={`${t.allProjects} — ${site.name}`} description={t.projectIntro} alternate={pathFor(other, translated ? 'projects' : '')} {translated} hasProjects={projects.length > 0} noindex={projects.length === 0}>
+  <section class="shell inner-page">
+    <a class="text-link back-link" href={pathFor(language)}>← {t.returnHome}</a>
+    <h1>{t.allProjects}</h1>
+    <p class="section-description">{t.projectIntro}</p>
+    <div class="project-grid">{projects.map(project => <ProjectCard {project} {language}/>)}</div>
+  </section>
+</Base>
