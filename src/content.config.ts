@@ -5,7 +5,11 @@ import { glob } from 'astro/loaders';
 const media = z.object({ src: z.string().min(1), alt: z.string().min(1) });
 const externalLink = z.url().refine(value => /^https?:\/\//i.test(value), 'Use an HTTP(S) URL');
 const projects = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/projects' }),
+  loader: glob({
+    pattern: '**/*.md',
+    base: './src/content/projects',
+    generateId: ({ entry }) => entry.replace(/\\/g, '/').replace(/\.md$/i, ''),
+  }),
   schema: z.object({
     language: z.enum(['en', 'es']),
     slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
