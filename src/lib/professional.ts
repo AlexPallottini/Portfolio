@@ -134,7 +134,7 @@ export const professional = {
       },
       {
         name: "English",
-        level: "Advanced (C1, self-assessed)"
+        level: "Advanced (C1)"
       }
     ],
     detail: {
@@ -436,7 +436,7 @@ export const professional = {
       },
       {
         name: "Inglés",
-        level: "Avanzado (C1, autoevaluado)"
+        level: "Avanzado (C1)"
       }
     ],
     detail: {
@@ -445,7 +445,7 @@ export const professional = {
       title: "MO&PC Collections Argentina",
       roleTitle: "Rol y responsabilidades",
       roleText: [
-        "Me incorporé a un equipo de NLP recién formado y trabajé inicialmente en evaluación automatizada de conversaciones y sistemas conversacionales. Tras la salida del referente técnico inicial, asumí mayor autonomía sobre mis propios sistemas y luego brindé asistencia técnica a otra desarrolladora.",
+        "Me incorporé a un equipo de NLP recién formado y trabajé inicialmente en evaluación automatizada de conversaciones y sistemas conversacionales. Tras la salida del referente técnico inicial, asumí mayor autonomía sobre mis propios sistemas y luego brindé asistencia técnica a otra persona del equipo de desarrollo.",
         "Mis responsabilidades incluían relevar requerimientos, investigar y seleccionar tecnologías, estimar tareas, diseñar e implementar soluciones y mantenerlas. Coordinaba con gestión de proyectos, IT, equipos de automatización y servicios externos."
       ],
       evolutionTitle: "Evolución profesional",
@@ -573,7 +573,7 @@ export const professional = {
         context: "El objetivo era automatizar diálogos telefónicos salientes predefinidos dentro de las restricciones presupuestarias y de infraestructura telefónica disponibles.",
         contribution: "Desarrollé el flujo conversacional inicial integrando la interfaz telefónica existente, reconocimiento de voz, gestión del diálogo y síntesis de voz.",
         solution: "Rasa gestionaba intenciones y estado conversacional; Azure Text-to-Speech generaba las respuestas. Dispositivos de audio virtuales aislaban entrada y salida de otros sonidos del equipo. Ajusté segmentación, detección de silencios y tiempos de espera para equilibrar la capacidad de respuesta con el riesgo de interrumpir pausas naturales.",
-        outcome: "El sistema se utilizó durante parte de 2024 y luego fue mantenido por otra desarrolladora. La solución aprovechó los recursos disponibles, con limitaciones frente a una integración telefónica nativa.",
+        outcome: "El sistema se utilizó durante parte de 2024 y posteriormente su mantenimiento quedó a cargo de otra persona del equipo de desarrollo. La solución aprovechó los recursos disponibles, con limitaciones frente a una integración telefónica nativa.",
         steps: [
           "Interfaz telefónica / entrada de audio",
           "Reconocimiento de voz",

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600" role="img" aria-labelledby="title">
+<title id="title">Arquitectura conceptual de Series Calendar</title>
+<rect width="960" height="600" rx="12" fill="#122223"/>
+<g fill="none" stroke="#79cfc3" stroke-width="2"><path d="M480 104V143M480 219V250H170V280M480 250V280M480 250H790V280"/><path d="M170 366V405H480V435M480 366V435M790 366V405H480"/></g>
+<g fill="#193234" stroke="#438b83" stroke-width="1.5"><rect x="270" y="36" width="420" height="68" rx="9"/><rect x="270" y="143" width="420" height="76" rx="9"/><rect x="35" y="280" width="270" height="86" rx="9"/><rect x="345" y="280" width="270" height="86" rx="9"/><rect x="655" y="280" width="270" height="86" rx="9"/><rect x="35" y="435" width="890" height="130" rx="9"/></g>
+<g fill="#e9f5f3" font-family="Arial,sans-serif" text-anchor="middle" font-size="23" font-weight="600"><text x="480" y="78">Interfaz Qt / PySide6</text><text x="480" y="175">Coordinación y modelos</text><text x="170" y="314">Persistencia</text><text x="480" y="314">Imágenes</text><text x="790" y="314">Respaldos</text><text x="480" y="469">Datos locales del calendario</text></g>
+<g fill="#a8d3ce" font-family="Arial,sans-serif" text-anchor="middle" font-size="18"><text x="480" y="202">Validación y lógica de aplicación</text><text x="170" y="342">JSON versionado</text><text x="480" y="342">Red y caché</text><text x="790" y="342">ZIP validado</text><text x="180" y="526">Calendario y preferencias</text><text x="480" y="526">Portadas y caché</text><text x="780" y="526">Exportación e importación</text></g>
+</svg>

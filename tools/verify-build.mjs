@@ -34,6 +34,19 @@ for (const [language, prefix, page, resume] of [
   assert.equal(pdf.subarray(0, 5).toString(), '%PDF-', `Invalid resume PDF: ${language}`);
 }
 
+const seriesDownload = 'https://github.com/AlexPallottini/Series-Calendar/releases/latest/download/Series-Calendar-Windows.zip';
+for (const [language, prefix, page] of [['en', '', home], ['es', 'es/', spanish]]) {
+  const project = await readFile(path.join(root, prefix, 'projects/series-calendar/index.html'), 'utf8');
+  const alternatePrefix = language === 'en' ? 'es/' : '';
+  assert(project.includes(`lang="${language}"`), `Incorrect project language: ${language}`);
+  assert(page.includes(`href="${base}/${prefix}projects/series-calendar/"`), `Missing featured project: ${language}`);
+  assert(project.includes(`href="${base}/${alternatePrefix}projects/series-calendar/"`), `Missing project translation: ${language}`);
+  assert(project.includes(`href="${seriesDownload}"`), `Missing Series Calendar download: ${language}`);
+  for (const asset of ['week-dark.webp', 'today-dark.webp', 'week-light.webp', 'manage-series.webp', 'settings.webp', `architecture-${language}.svg`]) {
+    assert(project.includes(`src="${base}/media/projects/series-calendar/${asset}"`), `Missing project asset: ${language}/${asset}`);
+  }
+}
+
 for (const file of files.filter(file => file.endsWith('.html'))) {
   const html = await readFile(file, 'utf8');
   assert(!html.includes('Local preview · example content'), `Example content leaked: ${file}`);
