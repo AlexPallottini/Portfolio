@@ -3,10 +3,10 @@ export type Language = (typeof languages)[number];
 
 export const site = {
   name: 'Alex Pallottini',
-  email: '',
-  github: '',
-  linkedin: '',
-  resume: { en: '', es: '' },
+  email: 'pallottinialex2021@gmail.com',
+  github: 'https://github.com/AlexPallottini',
+  linkedin: 'https://www.linkedin.com/in/alex-pallottini-0b4287214',
+  resume: { en: 'resume/Alex_Pallottini_Resume_EN.pdf', es: 'resume/Alex_Pallottini_CV_ES.pdf' },
 };
 
 export function pathFor(language: Language, path = '') {

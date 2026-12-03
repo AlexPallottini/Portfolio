@@ -3,27 +3,29 @@ import Base from '../layouts/Base.astro';
 import SectionHeading from './SectionHeading.astro';
 import ProjectCard from './ProjectCard.astro';
 import { copy } from '../lib/copy';
+import { professional } from '../lib/professional';
 import { contactLinks, pathFor, site, assetPath, type Language } from '../lib/site';
 import { featuredProjects, projectsFor } from '../lib/projects';
 interface Props { language: Language; }
 const { language } = Astro.props;
 const t = copy[language];
+const profile = professional[language];
 const projects = await projectsFor(language);
 const featured = featuredProjects(projects);
 const contacts = contactLinks(language);
 const hasProjects = projects.length > 0;
 const showCatalog = projects.length > featured.length;
-const sections = ['about', ...(hasProjects ? ['projects'] : []), 'experience', 'skills', ...(contacts.length ? ['contact'] : [])];
+const sections = ['about', ...(hasProjects ? ['projects'] : []), 'experience', 'skills', 'education', ...(contacts.length ? ['contact'] : [])];
 const numberFor = (id: string) => String(sections.indexOf(id) + 1).padStart(2, '0');
 ---
-<Base {language} title={`${site.name} — ${t.role}`} description={t.intro} alternate={pathFor(language === 'en' ? 'es' : 'en')} {hasProjects}>
+<Base {language} title={`${site.name} — ${t.role}`} description={profile.intro} alternate={pathFor(language === 'en' ? 'es' : 'en')} {hasProjects}>
   <section class="hero shell" aria-labelledby="hero-title">
     <p class="eyebrow hero-role"><span></span>{t.role}<span></span></p>
     <h1 id="hero-title">{site.name}<span class="hero-period">.</span></h1>
     <p class="hero-focus">{t.focus}</p>
-    <p class="hero-intro">{t.intro}</p>
+    <p class="hero-intro">{profile.intro}</p>
     <div class="hero-actions">
-      <a class="button primary" href={hasProjects ? '#projects' : '#about'}>{hasProjects ? t.explore : t.readAbout}<span aria-hidden="true">↓</span></a>
+      <a class="button primary" href={hasProjects ? '#projects' : '#experience'}>{profile.explore}<span aria-hidden="true">↓</span></a>
       {site.resume[language] && <a class="button secondary" href={assetPath(site.resume[language])} download>{t.resume}<span aria-hidden="true">↗</span></a>}
     </div>
     {(site.github || site.linkedin || site.email) && <div class="hero-social">{contacts.filter(link => link.label !== t.resume).map(link => <a href={link.href}>{link.label}</a>)}</div>}
@@ -31,7 +33,7 @@ const numberFor = (id: string) => String(sections.indexOf(id) + 1).padStart(2, '
   <section class="shell page-section" id="about">
     <SectionHeading number={numberFor('about')} label={language === 'en' ? 'Profile' : 'Perfil'} title={t.about}/>
     <div class="about-grid">
-      <div class="prose about-copy">{t.aboutText.map(paragraph => <p>{paragraph}</p>)}</div>
+      <div class="prose about-copy">{profile.about.map(paragraph => <p>{paragraph}</p>)}</div>
       <aside class="focus-panel"><h3>{t.focusTitle}</h3><ul>{t.focusItems.map((item,i) => <li><span class="focus-index">0{i+1}</span>{item}</li>)}</ul></aside>
     </div>
   </section>
@@ -41,12 +43,35 @@ const numberFor = (id: string) => String(sections.indexOf(id) + 1).padStart(2, '
     {showCatalog && <div class="section-action"><a class="button secondary" href={pathFor(language,'projects')}>{t.viewAll}<span aria-hidden="true">↗</span></a></div>}
   </section>}
   <section class="shell page-section" id="experience">
-    <SectionHeading number={numberFor('experience')} label={language === 'en' ? 'Career' : 'Trayectoria'} title={t.experience}/>
-    <div class="timeline">{t.experienceItems.map(item => <article class="experience-entry"><div class="experience-time">{item.organization && <strong>{item.organization}</strong>}{item.period && <span>{item.period}</span>}</div><div class="experience-content"><h3>{item.title}</h3><p>{item.description}</p><ul class="tags">{item.tags.map(tag => <li>{tag}</li>)}</ul></div></article>)}</div>
+    <SectionHeading number={numberFor('experience')} label={language === 'en' ? 'Career' : 'Trayectoria'} title={profile.experienceTitle}/>
+    <div class="timeline">
+      {profile.jobs.map(job => <article class="experience-entry">
+        <div class="experience-time"><strong>{job.company}</strong><span>{job.period}</span></div>
+        <div class="experience-content">
+          <h3>{job.role}</h3>
+          <p>{job.summary}</p>
+          <ul class="tags">{job.tags.map(tag => <li>{tag}</li>)}</ul>
+          {job.detail && <a class="text-link experience-link" href={pathFor(language, 'experience/mopc')}>{profile.experienceLink}<span aria-hidden="true"> ↗</span></a>}
+        </div>
+      </article>)}
+    </div>
   </section>
   <section class="shell page-section" id="skills">
     <SectionHeading number={numberFor('skills')} label={language === 'en' ? 'Toolbox' : 'Conocimientos'} title={t.skills}/>
-    <div class="skills-grid"><article class="skill-panel"><h3>{t.professionalSkills}</h3><ul class="skill-list">{t.professionalItems.map(item => <li>{item}</li>)}</ul></article><article class="skill-panel"><h3>{t.currentFocus}</h3><ul class="skill-list">{t.currentItems.map(item => <li>{item}</li>)}</ul></article></div>
+    <div class="skills-grid">
+      {profile.skillGroups.map(group => <article class="skill-panel"><h3>{group.title}</h3><ul class="skill-list">{group.items.map(item => <li>{item}</li>)}</ul></article>)}
+    </div>
+    <article class="skill-panel learning-panel"><h3>{t.currentFocus}</h3><p>{profile.learningNote}</p><ul class="skill-list">{profile.learning.map(item => <li>{item}</li>)}</ul></article>
+  </section>
+  <section class="shell page-section" id="education">
+    <SectionHeading number={numberFor('education')} label={profile.educationLabel} title={profile.educationTitle}/>
+    <div class="background-grid">
+      <article class="skill-panel education-panel">
+        <h3>{profile.degree}</h3><p>{profile.degreeInfo}</p>
+        <ul class="education-list">{profile.courses.map(course => <li><strong>{course.name}</strong><span>{course.provider}</span></li>)}</ul>
+      </article>
+      <article class="skill-panel education-panel"><h3>{profile.languagesTitle}</h3><ul class="education-list language-list">{profile.languages.map(item => <li><strong>{item.name}</strong><span>{item.level}</span></li>)}</ul></article>
+    </div>
   </section>
   {contacts.length > 0 && <section class="shell page-section contact-section" id="contact"><SectionHeading number={numberFor('contact')} label={language === 'en' ? 'Connect' : 'Conexión'} title={t.contact} description={t.contactIntro}/><div class="contact-links">{contacts.map(link => <a class="button secondary" href={link.href} download={link.label === t.resume || undefined}>{link.label}<span aria-hidden="true">↗</span></a>)}</div></section>}
 </Base>

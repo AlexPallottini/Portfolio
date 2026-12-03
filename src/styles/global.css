@@ -195,3 +195,52 @@ h3 { font-size: 1.12rem; font-weight: 620; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
 }
+
+.experience-link { margin-top: 14px; }
+.learning-panel { margin-top: 17px; }
+.learning-panel p, .education-panel p { color: var(--muted); font-size: .88rem; margin-bottom: 13px; }
+.background-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 17px; }
+.education-list { list-style: none; padding: 0; margin: 0; }
+.education-list li { display: grid; gap: 3px; border-top: 1px solid var(--border); padding: 13px 0; }
+.education-list li:last-child { padding-bottom: 0; }
+.education-list strong { font-size: .92rem; font-weight: 600; }
+.education-list span { font-size: .84rem; color: var(--muted); }
+.professional-detail { max-width: 940px; overflow-wrap: anywhere; }
+.experience-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 30px; }
+.metric-panel, .architecture-panel { padding: 20px; border: 1px solid var(--border); border-radius: 9px; background: var(--surface); }
+.metric-panel { display: grid; align-content: start; gap: 8px; }
+.metric-panel strong { color: var(--accent); font-size: clamp(1.4rem, 3vw, 2rem); line-height: 1.2; letter-spacing: -.035em; }
+.metric-panel span { color: var(--muted); font-size: .82rem; }
+.detail-note { color: var(--muted); font-size: .8rem; margin-top: 12px; }
+.detail-section { margin-top: 45px; }
+.detail-section > h2 { font-size: clamp(1.5rem, 3vw, 2rem); margin-bottom: 16px; }
+.detail-intro { color: var(--muted); margin-bottom: 20px; }
+.career-evolution, .case-index ol, .architecture-flow, .volume-list { padding: 0; margin: 0; list-style: none; }
+.career-evolution li { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border); }
+.career-evolution strong { font-family: var(--mono); color: var(--accent); }
+.career-evolution span { color: var(--muted); }
+.case-index { border: 1px solid var(--border); border-radius: 9px; background: var(--surface); padding: 5px 18px; }
+.case-index li + li { border-top: 1px solid var(--border); }
+.case-index a { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; color: var(--text); font-size: .92rem; }
+.case-index a:hover, .case-index a span { color: var(--accent); }
+.professional-case { border-top: 1px solid var(--border); margin-top: 34px; padding-top: 28px; }
+.professional-case h3 { font-size: clamp(1.3rem, 2.8vw, 1.8rem); margin: 9px 0 14px; }
+.case-text h4 { margin: 19px 0 5px; font-size: .96rem; font-weight: 650; }
+.case-text p { color: var(--muted); }
+.architecture-panel { margin-top: 20px; }
+.architecture-panel figcaption { margin-bottom: 16px; font-size: .9rem; }
+.architecture-flow { display: flex; flex-direction: column; gap: 17px; max-width: 530px; margin-inline: auto; }
+.architecture-flow li { position: relative; display: flex; align-items: center; gap: 13px; padding: 12px 14px; background: var(--background); border: 1px solid var(--border); border-radius: 6px; font-size: .88rem; }
+.architecture-flow li:not(:last-child)::after { content: '↓'; position: absolute; left: 50%; top: 100%; transform: translateX(-50%); color: var(--accent); line-height: 18px; }
+.flow-number { font-family: var(--mono); color: var(--accent); font-size: .75rem; }
+.volume-list { display: grid; gap: 13px; }
+.volume-label { display: flex; justify-content: space-between; gap: 12px; font-size: .86rem; margin-bottom: 5px; }
+.volume-label strong { font-family: var(--mono); font-size: .8rem; color: var(--accent); }
+.volume-track { height: 9px; border-radius: 3px; background: var(--surface-alt); overflow: hidden; }
+.volume-track span { display: block; height: 100%; background: var(--accent); border-radius: 3px; }
+@media (max-width: 760px) {
+  .background-grid { grid-template-columns: 1fr; }
+  .experience-metrics { grid-template-columns: 1fr; gap: 9px; }
+  .metric-panel, .architecture-panel { padding: 15px; }
+  .detail-section { margin-top: 35px; }
+}

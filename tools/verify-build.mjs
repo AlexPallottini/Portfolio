@@ -17,6 +17,23 @@ assert.match(spanish, /<html[^>]*lang="es"/);
 assert.match(home, /Alex Pallottini/);
 assert.match(spanish, /Alex Pallottini/);
 assert(!files.some(file => file.includes('example-project')), 'Example routes must not be published');
+
+for (const [language, prefix, page, resume] of [
+  ['en', '', home, 'Alex_Pallottini_Resume_EN.pdf'],
+  ['es', 'es/', spanish, 'Alex_Pallottini_CV_ES.pdf'],
+]) {
+  const experience = await readFile(path.join(root, prefix, 'experience/mopc/index.html'), 'utf8');
+  assert(experience.includes(`lang="${language}"`), `Incorrect experience language: ${language}`);
+  assert(page.includes(`href="${base}/${prefix}experience/mopc/"`), `Missing experience link: ${language}`);
+  assert(page.includes(`href="${base}/resume/${resume}"`), `Missing resume link: ${language}`);
+  assert(page.includes('id="education"'), `Missing education section: ${language}`);
+  for (const id of ['external-analytics', 'business-automation', 'batch-audio', 'outbound-voicebot', 'conversation-scoring']) {
+    assert(experience.includes(`id="${id}"`) && experience.includes(`href="#${id}"`), `Missing case study: ${language}/${id}`);
+  }
+  const pdf = await readFile(path.join(root, 'resume', resume));
+  assert.equal(pdf.subarray(0, 5).toString(), '%PDF-', `Invalid resume PDF: ${language}`);
+}
+
 for (const file of files.filter(file => file.endsWith('.html'))) {
   const html = await readFile(file, 'utf8');
   assert(!html.includes('Local preview · example content'), `Example content leaked: ${file}`);
