@@ -18,6 +18,6 @@ const href = pathFor(language, `projects/${data.slug}`);
     <h3><a href={href}>{data.title}</a></h3>
     <p>{data.summary}</p>
     <ul class="tags" aria-label={language === 'en' ? 'Technologies' : 'Tecnologías'}>{data.technologies.map(tag => <li>{tag}</li>)}</ul>
-    <a class="text-link project-link" href={href}>{t.viewProject}<span aria-hidden="true">↗</span></a>
+    <a class="text-link project-link" href={href}>{t.viewProject}<span aria-hidden="true">↗</span>{data.showcase && <span class="project-showcase-label">{language === 'en' ? 'Recorded demo' : 'Demo grabada'}</span>}</a>
   </div>
 </article>

@@ -36,7 +36,7 @@ example: false
 
 ## Overview
 
-Series Calendar is a free Windows desktop application for maintaining a personal schedule of weekly series releases. Titles, release days and times, viewing links and cover images are entered manually. Originally built as Anime Calendar for everyday personal use, it was generalized and packaged for public distribution.
+Series Calendar is a free Windows desktop application for maintaining a personal schedule of weekly series releases. Titles, release days and times, viewing links and cover images are entered manually. Originally built as a calendar for a specific genre and everyday personal use, it was generalized and packaged for public distribution.
 
 **Release:** v1.0.1 · Windows x64 · Private source code.
 

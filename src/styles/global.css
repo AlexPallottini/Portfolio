@@ -130,6 +130,7 @@ h3 { font-size: 1.12rem; font-weight: 620; }
 .text-link { display: inline-flex; align-items: center; gap: 8px; color: var(--accent); font-size: .87rem; font-weight: 600; }
 .text-link:hover, .project-body h3 a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .project-link { margin-top: auto; padding-top: 13px; border-top: 1px solid var(--border); }
+.project-showcase-label { margin-left: auto; color: var(--muted); font-size: .75rem; font-weight: 500; text-align: right; }
 .section-action { margin-top: 22px; }
 .draft-label { color: var(--muted); border-left: 2px solid var(--accent); padding-left: 10px; font-size: .8rem; }
 .timeline { position: relative; padding-left: 23px; border-left: 1px solid var(--border); margin-left: 5px; }
@@ -156,6 +157,14 @@ h3 { font-size: 1.12rem; font-weight: 620; }
 .case-meta { display: flex; flex-wrap: wrap; gap: 14px; margin: 20px 0 14px; font: 500 .78rem var(--mono); color: var(--accent); }
 .case-cover { margin-top: 35px; overflow: hidden; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
 .case-cover img { width: 100%; object-fit: contain; }
+.case-showcase { margin-top: 35px; }
+.case-showcase h2 { font-size: 1.6rem; margin-bottom: 14px; }
+.case-showcase video { display: block; width: 100%; height: auto; aspect-ratio: auto 16 / 9; background: #111827; border: 1px solid var(--border); border-radius: 10px; }
+.case-showcase p { margin-top: 14px; color: var(--muted); font-size: .9rem; }
+.showcase-chapters { list-style: none; margin: 18px 0 0; padding: 5px 18px; border: 1px solid var(--border); border-radius: 9px; background: var(--surface); }
+.showcase-chapters li { display: grid; grid-template-columns: 4.2em minmax(0, 1fr); gap: 12px; padding: 9px 0; color: var(--muted); font-size: .86rem; }
+.showcase-chapters li + li { border-top: 1px solid var(--border); }
+.showcase-chapters li span:first-child { font: 500 .8rem/1.65 var(--mono); color: var(--accent); }
 .case-content { max-width: 760px; margin-top: 42px; overflow-wrap: anywhere; }
 .case-content h2, .case-gallery h2 { color: var(--text); font-size: 1.6rem; margin: 34px 0 14px; }
 .case-content h3 { color: var(--text); margin: 24px 0 12px; }

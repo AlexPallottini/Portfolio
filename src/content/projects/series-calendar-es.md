@@ -36,7 +36,7 @@ example: false
 
 ## Descripción general
 
-Series Calendar es una aplicación gratuita de escritorio para Windows que permite organizar un calendario personal de estrenos semanales. Los títulos, días y horarios de estreno, enlaces de visualización y portadas se ingresan manualmente. Nació como Anime Calendar, una herramienta de uso personal habitual, y posteriormente se generalizó y empaquetó para su distribución pública.
+Series Calendar es una aplicación gratuita de escritorio para Windows que permite organizar un calendario personal de estrenos semanales. Los títulos, días y horarios de estreno, enlaces de visualización y portadas se ingresan manualmente. Nació como un calendario para un género de series específico y una herramienta de uso personal habitual, y posteriormente se generalizó y empaquetó para su distribución pública.
 
 **Versión:** v1.0.1 · Windows x64 · Código fuente privado.
 

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 690" role="img" aria-labelledby="title desc">
+<title id="title">Miyu — conceptual architecture</title>
+<desc id="desc">Application-managed state and hybrid inference. Simplified flow; retrieval, corrective calls and diagnostics may occur at multiple stages.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#a5b4fc"/></marker><marker id="event" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#d6a1c2"/></marker></defs><rect width="960" height="690" rx="14" fill="#161824"/><g font-family="Arial, sans-serif">
+<text x="28" y="32" font-size="19" font-weight="600" fill="#e9e7ef" text-anchor="start">Miyu — conceptual architecture</text>
+<rect x="294" y="48" width="372" height="58" rx="8" fill="#232637" stroke="#a5b4fc" stroke-opacity=".7"/>
+<text x="480.0" y="72" font-size="17" font-weight="600" fill="#e9e7ef" text-anchor="middle">Console / Runtime Dashboard</text>
+<text x="480.0" y="91" font-size="13" font-weight="400" fill="#c7c3d4" text-anchor="middle">Shared application core</text>
+<rect x="294" y="132" width="372" height="62" rx="8" fill="#232637" stroke="#a5b4fc" stroke-opacity=".7"/>
+<text x="480.0" y="156" font-size="17" font-weight="600" fill="#e9e7ef" text-anchor="middle">Application runtime</text>
+<text x="480.0" y="175" font-size="13" font-weight="400" fill="#c7c3d4" text-anchor="middle">Serialized worker · queues · snapshots</text>
+<rect x="294" y="222" width="372" height="56" rx="8" fill="#232637" stroke="#a5b4fc" stroke-opacity=".7"/>
+<text x="480.0" y="246" font-size="17" font-weight="600" fill="#e9e7ef" text-anchor="middle">Context construction</text>
+<text x="480.0" y="265" font-size="13" font-weight="400" fill="#c7c3d4" text-anchor="middle">Scoped history and memory</text>
+<rect x="294" y="306" width="372" height="48" rx="8" fill="#232637" stroke="#a5b4fc" stroke-opacity=".7"/>
+<text x="480.0" y="335.0" font-size="17" font-weight="600" fill="#e9e7ef" text-anchor="middle">LLM orchestration &amp; routing</text>
+<rect x="230" y="386" width="220" height="62" rx="8" fill="#232637" stroke="#83b9a8" stroke-opacity=".7"/>
+<text x="340.0" y="410" font-size="17" font-weight="600" fill="#e9e7ef" text-anchor="middle">Groq</text>
+<text x="340.0" y="429" font-size="13" font-weight="400" fill="#c7c3d4" text-anchor="middle">Cloud inference</text>
+<rect x="510" y="386" width="220" height="62" rx="8" fill="#232637" stroke="#83b9a8" stroke-opacity=".7"/>
+<text x="620.0" y="410" font-size="17" font-weight="600" fill="#e9e7ef" text-anchor="middle">Ollama</text>
+<text x="620.0" y="429" font-size="13" font-weight="400" fill="#c7c3d4" text-anchor="middle">Local inference</text>
+<rect x="294" y="477" width="372" height="48" rx="8" fill="#232637" stroke="#a5b4fc" stroke-opacity=".7"/>
+<text x="480.0" y="506.0" font-size="17" font-weight="600" fill="#e9e7ef" text-anchor="middle">Structured response validation</text>
+<rect x="294" y="552" width="372" height="60" rx="8" fill="#232637" stroke="#a5b4fc" stroke-opacity=".7"/>
+<text x="480.0" y="576" font-size="17" font-weight="600" fill="#e9e7ef" text-anchor="middle">Memory &amp; behavioral policies</text>
+<text x="480.0" y="595" font-size="13" font-weight="400" fill="#c7c3d4" text-anchor="middle">Accepted updates and final response</text>
+<rect x="26" y="211" width="226" height="80" rx="8" fill="#232637" stroke="#a5b4fc" stroke-opacity=".7"/>
+<text x="139.0" y="235" font-size="17" font-weight="600" fill="#e9e7ef" text-anchor="middle">SQLite persistence</text>
+<text x="139.0" y="254" font-size="13" font-weight="400" fill="#c7c3d4" text-anchor="middle">Memory · conversations</text>
+<text x="139.0" y="270" font-size="13" font-weight="400" fill="#c7c3d4" text-anchor="middle">Character &amp; relationship states</text>
+<rect x="708" y="132" width="226" height="74" rx="8" fill="#232637" stroke="#d6a1c2" stroke-opacity=".7"/>
+<text x="821.0" y="156" font-size="17" font-weight="600" fill="#e9e7ef" text-anchor="middle">Runtime diagnostics</text>
+<text x="821.0" y="175" font-size="13" font-weight="400" fill="#c7c3d4" text-anchor="middle">Timeline · metrics</text>
+<text x="821.0" y="191" font-size="13" font-weight="400" fill="#c7c3d4" text-anchor="middle">Provider and state events</text>
+<path d="M480 106 V132" stroke="#a5b4fc" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<path d="M480 194 V222" stroke="#a5b4fc" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<path d="M480 278 V306" stroke="#a5b4fc" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<path d="M480 354 V370 H340 V386" stroke="#a5b4fc" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<path d="M480 354 V370 H620 V386" stroke="#a5b4fc" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<path d="M340 448 V461 H480 V477" stroke="#a5b4fc" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<path d="M620 448 V461 H480 V477" stroke="#a5b4fc" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<path d="M480 525 V552" stroke="#a5b4fc" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<path d="M252 250 H294" stroke="#a5b4fc" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<path d="M294 582 H139 V291" stroke="#a5b4fc" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+<path d="M666 163 H708" stroke="#d6a1c2" stroke-width="1.8" fill="none" marker-end="url(#event)" stroke-dasharray="5 5"/>
+<path d="M821 132 V77 H666" stroke="#d6a1c2" stroke-width="1.8" fill="none" marker-end="url(#event)" stroke-dasharray="5 5"/>
+<path d="M666 582 H750 V366 H690 V95 H666" stroke="#a5b4fc" stroke-width="1.8" fill="none" marker-end="url(#arrow)" stroke-dasharray="5 5"/>
+<text x="480" y="644" font-size="15" font-weight="400" fill="#c7c3d4" text-anchor="middle">Simplified flow · model proposals never write directly to persistence</text>
+<text x="480" y="666" font-size="13" font-weight="400" fill="#c7c3d4" text-anchor="middle">Diagnostics and corrective calls may occur at multiple stages.</text>
+</g></svg>

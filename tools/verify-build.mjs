@@ -47,11 +47,45 @@ for (const [language, prefix, page] of [['en', '', home], ['es', 'es/', spanish]
   }
 }
 
+const miyuMedia = 'media/projects/miyu/';
+const miyuVideo = `${miyuMedia}Miyu_Technical_Showcase_V3.mp4`;
+const video = await readFile(path.join(root, miyuVideo));
+assert.equal(video.subarray(4, 8).toString(), 'ftyp', 'Invalid Miyu MP4');
+for (const [language, prefix, page] of [['en', '', home], ['es', 'es/', spanish]]) {
+  const project = await readFile(path.join(root, prefix, 'projects/miyu/index.html'), 'utf8');
+  const catalog = await readFile(path.join(root, prefix, 'projects/index.html'), 'utf8');
+  const series = await readFile(path.join(root, prefix, 'projects/series-calendar/index.html'), 'utf8');
+  const alternatePrefix = language === 'en' ? 'es/' : '';
+  const miyuHref = `href="${base}/${prefix}projects/miyu/"`;
+  const seriesHref = `href="${base}/${prefix}projects/series-calendar/"`;
+  for (const [name, listing] of [['home', page], ['catalog', catalog]]) {
+    assert(listing.includes(miyuHref), `Missing Miyu card: ${language}/${name}`);
+    assert(listing.includes(seriesHref) && listing.indexOf(miyuHref) < listing.indexOf(seriesHref), `Incorrect project order: ${language}/${name}`);
+    assert(!/<video\b/i.test(listing), `Unexpected video player: ${language}/${name}`);
+  }
+  assert(project.includes(`lang="${language}"`), `Incorrect Miyu language: ${language}`);
+  assert(project.includes(`href="${base}/${alternatePrefix}projects/miyu/"`), `Missing Miyu translation: ${language}`);
+  assert(!project.includes('class="case-actions"'), `Unexpected application links: ${language}/miyu`);
+  const players = project.match(/<video\b[^>]*>/gi) || [];
+  assert.equal(players.length, 1, `Expected one Miyu video: ${language}`);
+  const player = players[0];
+  assert(player.includes(`src="${base}/${miyuVideo}"`), `Missing V3 video: ${language}`);
+  assert(player.includes(`poster="${base}/${miyuMedia}miyu-dashboard.png"`), `Missing Miyu poster: ${language}`);
+  assert(/\bcontrols(?:[\s=>])/.test(player) && player.includes('preload="none"') && !/\bautoplay(?:[\s=>])/.test(player), `Incorrect playback options: ${language}`);
+  assert(!/<video\b/i.test(series), `Unexpected Series Calendar video: ${language}`);
+  for (const timestamp of ['00:05', '00:39', '01:15', '02:08', '02:24', '03:24']) {
+    assert(project.includes(timestamp), `Missing Miyu chapter: ${language}/${timestamp}`);
+  }
+  for (const asset of [`architecture-${language}.svg`, 'miyu-memory-updated.png', 'miyu-fault-tolerance.png', 'miyu-mood-evolution.png', 'miyu-relationship-evolution.png']) {
+    assert(project.includes(`src="${base}/${miyuMedia}${asset}"`), `Missing Miyu gallery asset: ${language}/${asset}`);
+  }
+}
+
 for (const file of files.filter(file => file.endsWith('.html'))) {
   const html = await readFile(file, 'utf8');
   assert(!html.includes('Local preview · example content'), `Example content leaked: ${file}`);
   assert(!html.includes('Vista local · contenido de ejemplo'), `Example content leaked: ${file}`);
-  const attributes = html.matchAll(/\b(?:href|src)="(\/[^"#?]*)(?:[?#][^"]*)?"/g);
+  const attributes = html.matchAll(/\b(?:href|src|poster)="(\/[^"#?]*)(?:[?#][^"]*)?"/g);
   for (const [, url] of attributes) {
     if (url.startsWith('//')) continue;
     assert(!base || url === base || url.startsWith(`${base}/`), `URL outside base: ${url} in ${file}`);

@@ -20,6 +20,12 @@ const projects = defineCollection({
     source: z.enum(['private', 'public', 'open']),
     technologies: z.array(z.string()).min(1),
     cover: media.optional(),
+    showcase: z.object({
+      src: z.string().min(1),
+      poster: media.optional(),
+      description: z.string().min(1),
+      chapters: z.array(z.object({ time: z.string().regex(/^\d{2,}:\d{2}$/), label: z.string().min(1) })).default([]),
+    }).optional(),
     gallery: z.array(media).default([]),
     links: z.object({ repository: externalLink.optional(), demo: externalLink.optional(), download: externalLink.optional(), documentation: externalLink.optional(), video: externalLink.optional() }).default({}),
     featured: z.boolean().default(false),

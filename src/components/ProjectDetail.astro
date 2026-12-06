@@ -25,7 +25,15 @@ const links = Object.entries(data.links).filter(([, href]) => href);
     <div class="case-meta"><span>{t.status[data.status]}</span><span>{t.source[data.source]}</span></div>
     <ul class="tags">{data.technologies.map(tag => <li>{tag}</li>)}</ul>
     {links.length > 0 && <div class="case-actions">{links.map(([kind, href]) => <a class="button secondary" href={href}>{t.links[kind as keyof typeof t.links]}<span aria-hidden="true">↗</span></a>)}</div>}
-    {data.cover && <figure class="case-cover"><img src={assetPath(data.cover.src)} alt={data.cover.alt} width="960" height="540"/></figure>}
+    {data.showcase ? <section class="case-showcase" aria-labelledby="showcase-title">
+      <h2 id="showcase-title">{language === 'en' ? 'Technical showcase' : 'Demostración técnica'}</h2>
+      <video controls playsinline preload="none" poster={data.showcase.poster ? assetPath(data.showcase.poster.src) : data.cover ? assetPath(data.cover.src) : undefined} src={assetPath(data.showcase.src)} aria-label={data.title} aria-describedby="showcase-description">
+        {language === 'en' ? 'Your browser does not support embedded video.' : 'Tu navegador no admite la reproducción de video integrado.'}
+        <a href={assetPath(data.showcase.src)}>{language === 'en' ? 'Open the recorded demonstration' : 'Abrir la demostración grabada'}</a>
+      </video>
+      <p id="showcase-description">{data.showcase.description}</p>
+      {data.showcase.chapters.length > 0 && <ol class="showcase-chapters" aria-label={language === 'en' ? 'Video chapters' : 'Capítulos del video'}>{data.showcase.chapters.map(chapter => <li><span>{chapter.time}</span><span>{chapter.label}</span></li>)}</ol>}
+    </section> : data.cover && <figure class="case-cover"><img src={assetPath(data.cover.src)} alt={data.cover.alt} width="960" height="540"/></figure>}
     <div class="prose case-content"><Content /></div>
     {data.gallery.length > 0 && <section class="case-gallery"><h2>{t.gallery}</h2><div class="gallery-grid">{data.gallery.map(media => <figure><a href={assetPath(media.src)}><img src={assetPath(media.src)} alt={media.alt} loading="lazy"/></a><figcaption>{media.alt}</figcaption></figure>)}</div></section>}
     <div class="case-end"><a class="text-link" href={useCatalog ? pathFor(language,'projects') : `${pathFor(language)}#projects`}>← {t.back}</a></div>
