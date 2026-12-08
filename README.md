@@ -13,7 +13,7 @@ npm run verify
 
 For local visual review, open the generated `dist/` directory as a VS Code workspace and use Live Server. Rebuild with `npm run build` after editing source files. The Astro development server is optional. Production builds exclude the fictional project example.
 
-Commit `package-lock.json` with the source. The deployment workflow uses `npm ci`. Before publishing run `npm run verify`, which audits dependencies, checks Astro and TypeScript, compiles the static site and validates local links and professional content routes. Do not use `npm audit fix --force` to bypass a failed audit.
+Commit `package-lock.json` with the source. The deployment workflow uses `npm ci`. Before publishing run `npm run verify`, which audits dependencies, checks Astro and TypeScript, compiles the static site and validates local links, content routes and social metadata. Do not use `npm audit fix --force` to bypass a failed audit.
 
 ## Toolchain
 
@@ -59,10 +59,12 @@ Up to four featured projects appear on the home page, sorted by `order`. A catal
 1. Review the professional copy, assets and public links. Create a public repository named `<username>.github.io` (or a project repository if preferred).
 2. Run the checks above locally and commit the generated lockfile along with the source. Use `main` as the default branch.
 3. In repository Settings → Pages, choose GitHub Actions as the source.
-4. Push the reviewed source to `main`. The workflow obtains the actual site origin and base path from Pages, runs the dependency audit and checks, builds the static site and deploys `dist/`.
+4. Push the reviewed source to `main`. The workflow obtains the base path from Pages, runs the dependency audit and checks, builds the static site and deploys `dist/`.
 5. Verify both languages, theme persistence, mobile navigation, keyboard access, URLs and CV/contact links on the published site before distributing the resume.
 
-The public site uses `https://alexpallottini.github.io/Portfolio/`. Preserve the repository name and base-path helpers. The workflow configures the base automatically.
+The public site uses `https://alexpallottini.github.io/Portfolio/`. Preserve the repository name and base-path helpers. The workflow configures the base automatically. Canonical URLs, alternate-language URLs and Open Graph URLs always use the public HTTPS address, even in a local build for Live Server.
+
+The default social preview is `public/media/social/portfolio.png` (1200 × 627), shared by both languages. The project cover overrides in `src/lib/site.ts` preserve project-specific previews and their actual dimensions. Series Calendar uses a PNG copy of its original cover for social sharing. Verify public previews after deployment with LinkedIn Post Inspector.
 
 ## Release status
 

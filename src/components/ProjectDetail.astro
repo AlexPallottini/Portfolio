@@ -15,7 +15,7 @@ const useCatalog = projects.length > featuredProjects(projects).length || !data.
 const { Content } = await render(project);
 const links = Object.entries(data.links).filter(([, href]) => href);
 ---
-<Base {language} title={`${data.title} — ${site.name}`} description={data.summary} alternate={pathFor(other, translated ? `projects/${data.slug}` : '')} {translated} hasProjects={true} noindex={data.example} image={data.cover?.src}>
+<Base {language} title={`${data.title} — ${site.name}`} description={data.summary} alternate={pathFor(other, translated ? `projects/${data.slug}` : '')} {translated} hasProjects={true} noindex={data.example} image={data.cover}>
   <article class="shell inner-page case-study">
     <a class="text-link back-link" href={useCatalog ? pathFor(language,'projects') : `${pathFor(language)}#projects`}>← {t.back}</a>
     {data.example && <p class="draft-label">{t.draft}</p>}

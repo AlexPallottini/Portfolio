@@ -5,12 +5,15 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Logo from '../components/Logo.astro';
 import { copy } from '../lib/copy';
-import { assetPath, pathFor, site, type Language } from '../lib/site';
-interface Props { language: Language; title: string; description: string; alternate: string; translated?: boolean; hasProjects: boolean; noindex?: boolean; image?: string; }
+import { assetPath, pathFor, publicUrl, site, socialImageFor, type Language } from '../lib/site';
+interface Props { language: Language; title: string; description: string; alternate: string; translated?: boolean; hasProjects: boolean; noindex?: boolean; image?: { src: string; alt: string }; }
 const { language, title, description, alternate, translated = true, hasProjects, noindex = false, image } = Astro.props;
 const t = copy[language];
-const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
-const socialImage = image && Astro.site ? new URL(assetPath(image), Astro.site).href : undefined;
+const canonical = noindex ? undefined : publicUrl(Astro.url.pathname);
+const socialImage = socialImageFor(language, image);
+const socialImageUrl = publicUrl(assetPath(socialImage.src));
+const locale = language === 'en' ? 'en_US' : 'es_AR';
+const alternateLocale = language === 'en' ? 'es_AR' : 'en_US';
 ---
 <!doctype html>
 <html lang={language}>
@@ -22,14 +25,20 @@ const socialImage = image && Astro.site ? new URL(assetPath(image), Astro.site).
     <title>{title}</title>
     <link rel="icon" type="image/svg+xml" href={assetPath('favicon.svg')} />
     {canonical && <link rel="canonical" href={canonical} />}
-    {Astro.site && translated && <link rel="alternate" hreflang={language === 'en' ? 'es' : 'en'} href={new URL(alternate, Astro.site).href} />}
+    {canonical && translated && <link rel="alternate" hreflang={language === 'en' ? 'es' : 'en'} href={publicUrl(alternate)} />}
     {canonical && <link rel="alternate" hreflang={language} href={canonical} />}
     {(noindex || import.meta.env.DEV) && <meta name="robots" content="noindex,nofollow" />}
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     {canonical && <meta property="og:url" content={canonical} />}
-    {socialImage && <meta property="og:image" content={socialImage} />}
+    <meta property="og:locale" content={locale} />
+    {canonical && translated && <meta property="og:locale:alternate" content={alternateLocale} />}
+    <meta property="og:image" content={socialImageUrl} />
+    <meta property="og:image:alt" content={socialImage.alt} />
+    {socialImage.type && <meta property="og:image:type" content={socialImage.type} />}
+    {socialImage.width && <meta property="og:image:width" content={String(socialImage.width)} />}
+    {socialImage.height && <meta property="og:image:height" content={String(socialImage.height)} />}
     <script is:inline>
       (() => {
         let saved;

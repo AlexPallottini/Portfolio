@@ -1,7 +1,7 @@
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  site: process.env.PORTFOLIO_SITE || undefined,
+  site: 'https://alexpallottini.github.io',
   base: process.env.PORTFOLIO_BASE || '/',
   output: 'static',
   trailingSlash: 'always',

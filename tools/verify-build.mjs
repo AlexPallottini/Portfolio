@@ -81,8 +81,81 @@ for (const [language, prefix, page] of [['en', '', home], ['es', 'es/', spanish]
   }
 }
 
+const publicSite = 'https://alexpallottini.github.io/Portfolio/';
+const newLinkedIn = 'https://www.linkedin.com/in/alex-pallottini';
+const socialAssets = {
+  default: ['media/social/portfolio.png', 1200, 627],
+  miyu: ['media/projects/miyu/miyu-dashboard.png', 1920, 1080],
+  'series-calendar': ['media/social/series-calendar.png', 1362, 832],
+};
+
+function tagAttributes(tag) {
+  return Object.fromEntries([...tag.matchAll(/\s+([\w:-]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/g)]
+    .map(([, key, double, single, bare]) => [key.toLowerCase(), double ?? single ?? bare]));
+}
+
+async function verifySocialMetadata(file, html) {
+  const relative = path.relative(root, file).split(path.sep).join('/');
+  const head = html.match(/<head\b[^>]*>([\s\S]*?)<\/head>/i)?.[1];
+  assert(head, `Missing head: ${relative}`);
+  const tags = [...head.matchAll(/<(?:meta|link)\b(?:[^>"']|"[^"]*"|'[^']*')*>/gi)].map(([tag]) => tagAttributes(tag));
+  function meta(property, required = true) {
+    const matches = tags.filter(tag => tag.property === property);
+    assert.equal(matches.length, required ? 1 : 0, `Incorrect ${property} count: ${relative}`);
+    if (required) assert(matches[0].content, `Missing ${property} content: ${relative}`);
+    return matches[0]?.content;
+  }
+  assert.equal(meta('og:type'), 'website', `Incorrect og:type: ${relative}`);
+  meta('og:title');
+  meta('og:description');
+  meta('og:image:alt');
+  const isSpanish = relative.startsWith('es/');
+  assert.equal(meta('og:locale'), isSpanish ? 'es_AR' : 'en_US', `Incorrect locale: ${relative}`);
+  const canonical = tags.filter(tag => tag.rel === 'canonical');
+  if (relative === '404.html') {
+    assert.equal(canonical.length, 0, '404 should not declare a canonical URL');
+    meta('og:url', false);
+    meta('og:locale:alternate', false);
+  } else {
+    const route = relative.replace(/index\.html$/, '');
+    const expected = new URL(route, publicSite).href;
+    assert.equal(canonical.length, 1, `Incorrect canonical count: ${relative}`);
+    assert.equal(canonical[0].href, expected, `Incorrect canonical: ${relative}`);
+    assert.equal(meta('og:url'), expected, `Incorrect og:url: ${relative}`);
+    const alternates = tags.filter(tag => tag.rel === 'alternate' && tag.hreflang);
+    assert.equal(alternates.find(tag => tag.hreflang === (isSpanish ? 'es' : 'en'))?.href, expected, `Incorrect own hreflang: ${relative}`);
+    const otherRoute = isSpanish ? route.slice(3) : `es/${route}`;
+    const otherFile = path.join(root, otherRoute, 'index.html');
+    if (files.includes(otherFile)) {
+      assert.equal(meta('og:locale:alternate'), isSpanish ? 'en_US' : 'es_AR', `Incorrect alternate locale: ${relative}`);
+      assert.equal(alternates.find(tag => tag.hreflang === (isSpanish ? 'en' : 'es'))?.href, new URL(otherRoute, publicSite).href, `Incorrect alternate hreflang: ${relative}`);
+    }
+  }
+  const slug = relative.match(/^(?:es\/)?projects\/([^/]+)\/index\.html$/)?.[1];
+  const expectedAsset = slug ? socialAssets[slug] : socialAssets.default;
+  const image = meta('og:image');
+  const imageUrl = new URL(image);
+  assert.equal(imageUrl.protocol, 'https:', `Social image must use HTTPS: ${relative}`);
+  if (expectedAsset) {
+    const [asset, width, height] = expectedAsset;
+    assert.equal(image, new URL(asset, publicSite).href, `Incorrect social image: ${relative}`);
+    assert.equal(meta('og:image:type'), 'image/png', `Incorrect social image type: ${relative}`);
+    assert.equal(meta('og:image:width'), String(width), `Incorrect social image width: ${relative}`);
+    assert.equal(meta('og:image:height'), String(height), `Incorrect social image height: ${relative}`);
+    const png = await readFile(path.join(root, asset));
+    assert.equal(png.subarray(0, 8).toString('hex'), '89504e470d0a1a0a', `Invalid social PNG: ${asset}`);
+    assert.equal(png.readUInt32BE(16), width, `Incorrect PNG width: ${asset}`);
+    assert.equal(png.readUInt32BE(20), height, `Incorrect PNG height: ${asset}`);
+  }
+  assert(!html.includes('linkedin.com/in/alex-pallottini-0b4287214'), `Old LinkedIn URL: ${relative}`);
+  if (relative === 'index.html' || relative === 'es/index.html') {
+    assert(html.includes(`href="${newLinkedIn}"`), `Missing new LinkedIn URL: ${relative}`);
+  }
+}
+
 for (const file of files.filter(file => file.endsWith('.html'))) {
   const html = await readFile(file, 'utf8');
+  await verifySocialMetadata(file, html);
   assert(!html.includes('Local preview · example content'), `Example content leaked: ${file}`);
   assert(!html.includes('Vista local · contenido de ejemplo'), `Example content leaked: ${file}`);
   const attributes = html.matchAll(/\b(?:href|src|poster)="(\/[^"#?]*)(?:[?#][^"]*)?"/g);
@@ -96,4 +169,4 @@ for (const file of files.filter(file => file.endsWith('.html'))) {
     if (targetStat.isDirectory()) await stat(path.join(target, 'index.html'));
   }
 }
-console.log(`Verified ${files.filter(file => file.endsWith('.html')).length} HTML pages and their local links.`);
+console.log(`Verified ${files.filter(file => file.endsWith('.html')).length} HTML pages, local links and social metadata.`);
